@@ -5,10 +5,12 @@ local lint = require("lint")
 lint.linters_by_ft = {
 	c = { "cpplint" },
 	cpp = { "cpplint" },
-	md = { "markdownlint-cli2" },
+	markdown = { "markdownlint-cli2" },
 	sql = { "sqlfluff" },
 	bash = { "shellcheck" },
 }
+
+lint.linters["markdownlint-cli2"].args = { "--config", vim.fn.expand("~/.markdownlint-cli2.yaml"), "-" }
 
 local augroup = vim.api.nvim_create_augroup("LintConfig", {})
 

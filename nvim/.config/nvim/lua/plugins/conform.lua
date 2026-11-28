@@ -14,12 +14,17 @@ conform.setup({
 			end,
 		},
 		["markdownlint-cli2"] = {
+			prepend_args = { "--config", vim.fn.expand("~/.markdownlint-cli2.yaml") },
 			condition = function(_, ctx)
 				local diag = vim.tbl_filter(function(d)
 					return d.source == "markdownlint"
 				end, vim.diagnostic.get(ctx.buf))
 				return #diag > 0
 			end,
+		},
+		["prettier-md"] = {
+			inherit = "prettier",
+			prepend_args = { "--prose-wrap", "always", "--print-width", "88" },
 		},
 		sqlfluff = {
 			args = { "format", "--dialect=ansi", "-" },
@@ -37,8 +42,8 @@ conform.setup({
 		rust = { "rustfmt", lsp_format = "fallback" },
 		javascript = { "prettier", stop_after_first = true },
 		sh = { "shfmt" },
-		markdown = { "prettier", "markdownlint-cli2", "markdown-toc" },
-		["markdown.mdx"] = { "prettier", "markdownlint-cli2", "markdown-toc" },
+		markdown = { "prettier-md", "markdownlint-cli2", "markdown-toc" },
+		["markdown.mdx"] = { "prettier-md", "markdownlint-cli2", "markdown-toc" },
 		sql = { "sqlfmt" },
 		svelte = { "prettier" },
 		qml = { "qmlformat" },
